@@ -1,0 +1,315 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: "Ubuntu", Inter, system-ui, sans-serif;
+  font-size: 14px;
+  color: #e8e8ea;
+}
+html, body {
+  margin: 0;
+  height: 100vh;
+  background: #1b1b1f;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* верхняя плашка */
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #26262c;
+  border-bottom: 1px solid #34343c;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#topbar .dot { width: 9px; height: 9px; border-radius: 50%; background: #e95420; }
+#topbar .title { font-weight: 600; }
+#topbar .hint { margin-left: auto; font-size: 11px; color: #8a8a93; }
+#gear, #newsess {
+  background: none;
+  border: none;
+  color: #b8b8c0;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 2px;
+}
+#gear:hover, #newsess:hover { color: #fff; }
+
+/* панель правил подтверждений */
+#rules-panel {
+  background: #26262c;
+  border-bottom: 1px solid #34343c;
+  padding: 10px 12px;
+}
+.rules-head {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+#rules-close {
+  margin-left: auto;
+  background: #3a3a44;
+  color: #e8e8ea;
+  border: none;
+  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+#rules-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+.rules-empty { font-size: 12px; color: #8a8a93; }
+.rule-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #16161a;
+  border: 1px solid #34343c;
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+.rule-row code { flex: 1; font-family: "Ubuntu Mono", monospace; font-size: 12.5px; color: #7fd1b9; }
+.rule-del {
+  background: #45272a;
+  color: #ffb3b3;
+  border: none;
+  border-radius: 5px;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+#rules-add { display: flex; gap: 6px; }
+#rules-input {
+  flex: 1;
+  background: #16161a;
+  color: #e8e8ea;
+  border: 1px solid #3a3a44;
+  border-radius: 7px;
+  padding: 6px 9px;
+  font-family: inherit;
+  outline: none;
+}
+#rules-add button {
+  background: #e95420;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+.rules-hint { font-size: 11px; color: #8a8a93; margin: 8px 0 0; line-height: 1.4; }
+
+/* лента сообщений */
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.msg {
+  max-width: 85%;
+  padding: 8px 11px;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+.msg.user { align-self: flex-end; background: #e95420; color: #fff; border-bottom-right-radius: 3px; }
+.msg.bot  { align-self: flex-start; background: #2c2c34; border-bottom-left-radius: 3px; }
+.msg.pending { color: #9a9aa3; font-style: italic; }
+.msg.error { background: #45272a; color: #ffb3b3; }
+
+/* ── виджет-вывод: ответ агента как карточка с markdown ── */
+.msg.bot.widget { max-width: 96%; white-space: normal; }
+.msg.widget p { margin: 0 0 7px; }
+.msg.widget p:last-child { margin-bottom: 0; }
+.msg.widget h3, .msg.widget h4, .msg.widget h5, .msg.widget h6 {
+  margin: 4px 0 6px; font-size: 14px; color: #ffb38a;
+}
+.msg.widget ul, .msg.widget ol { margin: 4px 0 7px; padding-left: 20px; }
+.msg.widget li { margin: 2px 0; }
+.msg.widget strong { color: #fff; }
+.msg.widget code {
+  background: #121216; padding: 1px 5px; border-radius: 4px;
+  font-family: "Ubuntu Mono", monospace; font-size: 12.5px; color: #7fd1b9;
+}
+.msg.widget pre {
+  background: #121216; border: 1px solid #34343c; border-radius: 8px;
+  padding: 9px 11px; overflow-x: auto; margin: 6px 0;
+}
+.msg.widget pre code { background: none; padding: 0; color: #d8d8e0; }
+/* таблица как мини-виджет */
+.msg.widget table {
+  border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 12.5px;
+  background: #16161a; border-radius: 8px; overflow: hidden;
+}
+.msg.widget th, .msg.widget td {
+  border: 1px solid #34343c; padding: 5px 8px; text-align: left;
+}
+.msg.widget th { background: #2c2c34; color: #cfcfd6; font-weight: 600; }
+.msg.widget td { color: #e0e0e6; }
+
+/* выполненная команда */
+.cmd {
+  align-self: stretch;
+  background: #121216;
+  border: 1px solid #34343c;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cmd code { color: #7fd1b9; white-space: pre-wrap; word-break: break-all; flex: 1; }
+.cmd .tag { font-size: 10px; color: #8a8a93; text-transform: uppercase; }
+.cmd.skip code { color: #b98a8a; text-decoration: line-through; }
+
+/* подтверждение опасной команды */
+.confirm {
+  align-self: stretch;
+  background: #2a2230;
+  border: 1px solid #5a3a6a;
+  border-radius: 10px;
+  padding: 10px;
+}
+.confirm-title { font-weight: 600; margin-bottom: 6px; }
+.confirm code {
+  display: block;
+  background: #121216;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 12.5px;
+  color: #ffd479;
+  word-break: break-all;
+  margin-bottom: 8px;
+}
+.confirm-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.confirm-btns button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+.confirm-btns .yes { background: #2e9e5b; color: #fff; }
+.confirm-btns .always { background: #2c2c34; color: #cfcfd6; border: 1px solid #4a4a55; flex: 1; }
+.confirm-btns .always:hover { background: #34343c; }
+.confirm-btns .no  { background: #3a3a44; color: #e8e8ea; }
+
+/* картинка-скриншот в сообщении */
+.msg .shot {
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* эфемерные кнопки частых запросов */
+#chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px 0;
+  background: #222228;
+}
+.chip {
+  background: #2c2c34;
+  color: #cfcfd6;
+  border: 1px solid #3a3a44;
+  border-radius: 14px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.chip:hover { background: #e95420; color: #fff; border-color: #e95420; }
+.chip.onboard {
+  background: #2a2230;
+  border-color: #5a3a6a;
+  color: #e3cdf0;
+  font-weight: 600;
+}
+.chip.onboard:hover { background: #7a4ea0; border-color: #7a4ea0; color: #fff; }
+
+/* превью прикреплённого скрина */
+#attach[hidden] { display: none; }
+#attach {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 0;
+  background: #222228;
+}
+#attach .attach-icon { font-size: 16px; }
+#attach img {
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid #3a3a44;
+}
+#attach .attach-label { font-size: 12px; color: #8a8a93; }
+#attach-x {
+  margin-left: auto;
+  background: #3a3a44;
+  color: #e8e8ea;
+  border: none;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+
+/* строка ввода */
+#composer {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid #34343c;
+  background: #222228;
+  align-items: flex-end;
+}
+#snip {
+  width: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #2c2c34;
+  font-size: 18px;
+  cursor: pointer;
+}
+#snip:hover { background: #34343c; }
+#input {
+  flex: 1;
+  resize: none;
+  background: #16161a;
+  color: #e8e8ea;
+  border: 1px solid #3a3a44;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  max-height: 140px;
+}
+#input:focus { border-color: #e95420; }
+#send {
+  width: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #e95420;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+#send:hover { background: #c8431a; }

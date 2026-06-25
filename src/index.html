@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ubuntu Helper</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <header id="topbar">
+      <span class="dot"></span>
+      <span class="title">Ubuntu Helper</span>
+      <span class="hint">Ctrl+`</span>
+      <button id="newsess" type="button" title="Новая сессия (глобальная память сохранится)">🆕</button>
+      <button id="gear" type="button" title="Правила подтверждений">⚙</button>
+    </header>
+
+    <div id="rules-panel" hidden>
+      <div class="rules-head">
+        <span>Авто-разрешённые команды</span>
+        <button id="rules-close" type="button" title="Закрыть">✕</button>
+      </div>
+      <div id="rules-list"></div>
+      <form id="rules-add">
+        <input id="rules-input" placeholder="префикс, напр. apt install" />
+        <button type="submit">Добавить</button>
+      </form>
+      <p class="rules-hint">
+        Команды, начинающиеся с этих префиксов, выполняются без подтверждения.
+        Read-only команды (lscpu, df, journalctl…) и так не спрашиваются.
+      </p>
+    </div>
+
+    <main id="chat">
+      <div class="msg bot">
+        Привет! Я знаю твою машину и Ubuntu. Спрашивай что угодно —
+        могу посмотреть состояние системы и помочь починить. 🐧
+      </div>
+    </main>
+
+    <div id="chips"></div>
+
+    <div id="attach" hidden>
+      <span class="attach-icon">📎</span>
+      <img id="attach-img" alt="📎" />
+      <span class="attach-label">скрин прикреплён</span>
+      <button id="attach-x" type="button" title="Убрать">✕</button>
+    </div>
+
+    <form id="composer">
+      <button id="snip" type="button" title="Снять область экрана и прикрепить">📷</button>
+      <textarea id="input" rows="1" placeholder="Спроси про Ubuntu или свою машину…"></textarea>
+      <button id="send" type="submit" title="Отправить">▶</button>
+    </form>
+  </body>
+</html>
