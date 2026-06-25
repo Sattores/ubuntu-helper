@@ -9,6 +9,19 @@
 
 ---
 
+## 🚀 Быстрая установка (.deb, arm64)
+
+Скачай свежий `.deb` со страницы [**Releases**](https://github.com/Sattores/ubuntu-helper/releases/latest) и поставь:
+
+```bash
+sudo apt install ./ubuntu-helper_0.1.0_arm64.deb
+mkdir -p ~/.config/ubuntu-helper
+echo 'ANTHROPIC_API_KEY=sk-ant-...' > ~/.config/ubuntu-helper/.env   # свой ключ Claude
+```
+Запусти **Ubuntu Helper** из меню приложений. (Пакет под **arm64**; для x86_64 — сборка из исходников ниже.)
+
+---
+
 ## ✨ Что умеет
 
 - **🧠 Знает твою машину** — снимает специс (CPU, память, диск, GPU) и отвечает по реальным данным, а не в общем.
